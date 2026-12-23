@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-charcoal: #0d0d0d;
+  --color-charcoal-elevated: #16181c;
+  --color-charcoal-border: #262930;
+  --color-alabaster: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-steel-tint: #eaecef;
+
+  --color-gold: #c59f5d;
+  --color-bronze: #af864b;
+  --color-brand-orange: #ed7902;
+  --color-brand-orange-hover: #d46a00;
+  --color-brand-blue: #0097ce;
+  --color-brand-blue-hover: #007ead;
+
+  --color-ink: #111315;
+  --color-ink-muted: #4b5563;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f6f5f2;
+    color: #111315;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: rgba(237, 121, 2, 0.2);
+    color: #111315;
+  }
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(197, 159, 93, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.bg-grid-blueprint {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 21, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 21, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-modal-in {
+    animation: none;
+  }
+}
